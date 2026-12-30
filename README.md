@@ -10,18 +10,20 @@ On the first launch, the program automatically installs the required Python pack
 
 ## Rocket Mode
 
-Useful if you frequently switch between applications, especially while gaming. It monitors the active window and gives its process a higher CPU priority, so Windows focuses more on whatever you're currently using — games, browsers, Discord, file managers, etc. This can help reduce sudden FPS drops caused by background apps eating CPU time.
+Rocket Mode monitors which window is active and changes that application's Windows CPU priority to the level you select. When you switch windows, the previous process returns to Normal priority and the newly focused application receives the selected level. It does not close or pause background apps, overclock your PC, or directly increase GPU performance.
 
-When you switch windows, the previous process returns to Normal priority and the newly focused one gets the selected level. System/shell processes (Explorer, DWM, System Settings, etc.) are excluded automatically. Requires Administrator privileges since changing another process's priority needs elevation.
+This can be useful when several applications or games are running and competing for CPU time. Giving the game you're currently using a higher priority may help Windows schedule it ahead of lower-priority background work, which can improve responsiveness or reduce some CPU-related stutter. It cannot guarantee higher or stable FPS: the result depends on what is limiting performance, and it may make little difference when a game is limited by the GPU, memory, thermals, or another bottleneck.
+
+**Use priority levels carefully.** High or Realtime priority does not give an application more CPU capacity; it only changes scheduling preference. Realtime can make Windows or other applications unresponsive, so it is generally best to avoid it. System and shell processes (Explorer, DWM, System Settings, etc.) are excluded automatically. Requires Administrator privileges since changing another process's priority needs elevation.
 
 **Priority levels:** Realtime, High, Above Normal, Normal, Below Normal, Idle
 
 ### 🚀 Technical Advantages
-- **WinEventHook-based** — instant window-change detection, no polling overhead
-- **System process shielding** — critical processes are auto-protected
-- **Six priority tiers** — full control from Realtime to Idle
-- **Event-driven, low CPU** — 30–40% more efficient than polling-based alternatives
-- **Clean shutdown** — WM_QUIT-based termination, zero memory leaks
+- **WinEventHook-based** — detects active-window changes without relying on a continuous polling loop
+- **System process shielding** — excludes protected system and shell processes from priority changes
+- **Six priority tiers** — choose from Realtime to Idle
+- **Event-driven monitoring** — avoids polling work between window-change events; actual resource use depends on the system
+- **Clean shutdown** — monitoring is stopped when the application exits
 
 ## Custom Function Buttons
 
